@@ -145,7 +145,7 @@ const Homepage = () => {
                             </div>
                             <div>
                                 <button className="resumeButton">
-                                    <a className="inBtn" href="https://drive.google.com/file/d/1VxGrPuZi394fyIjHYdhf99pSV5ixA-6X/view" target="_blank" rel="noopener noreferrer">
+                                    <a className="inBtn" href="https://drive.google.com/file/d/1HvSalevuWNl0geqHLb0JfjrVU4WVAuRC/view?usp=sharing" target="_blank" rel="noopener noreferrer">
                                         <img className="downloadIcon" src={downloadImg} alt="download" />
                                         <h4 className="inTxt">Resume</h4>
                                     </a>
