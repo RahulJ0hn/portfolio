@@ -1,0 +1,122 @@
+@import "../../../data/styles.css";
+
+/* ─── Overlay ─────────────────────────────────────────────── */
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    background: var(--bg-primary);
+    z-index: 999999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.intro-overlay-exit {
+    animation: introOverlayOut 0.35s ease 0.38s both;
+    pointer-events: none;
+}
+
+@keyframes introOverlayOut {
+    to { opacity: 0; }
+}
+
+/* ─── Logo wrapper ────────────────────────────────────────── */
+.intro-logo-wrap {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform, opacity;
+}
+
+/* Entrance pop */
+.intro-logo-charging {
+    animation: introLogoIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes introLogoIn {
+    from { opacity: 0; transform: scale(0.3); }
+    to   { opacity: 1; transform: scale(1);   }
+}
+
+/* Charging pulse — applied to the img inside */
+.intro-logo-charging .logo {
+    animation: introLogoPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes introLogoPulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 12px rgba(0, 229, 160, 0.5))
+                drop-shadow(0 0  4px rgba(0, 229, 160, 0.25));
+        transform: scale(1);
+    }
+    50% {
+        filter: drop-shadow(0 0 48px rgba(0, 229, 160, 1))
+                drop-shadow(0 0 90px rgba(0, 229, 160, 0.55));
+        transform: scale(1.08);
+    }
+}
+
+/* ─── Energy rings ────────────────────────────────────────── */
+.intro-rings {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.intro-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(0, 229, 160, 0.6);
+    width: 120px;
+    height: 120px;
+    animation: introRingPulse 1.5s ease-out infinite;
+}
+
+.intro-ring.r2 { animation-delay: 0.5s;  border-color: rgba(0, 229, 160, 0.4); }
+.intro-ring.r3 { animation-delay: 1.0s;  border-color: rgba(0, 229, 160, 0.25); }
+
+@keyframes introRingPulse {
+    0%   { transform: scale(0.85); opacity: 0.9; }
+    100% { transform: scale(3.4);  opacity: 0;   }
+}
+
+/* ─── Floating bubbles ────────────────────────────────────── */
+.intro-bubbles {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    pointer-events: none;
+}
+
+.intro-bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: introBubbleRise linear infinite;
+    opacity: 0;
+}
+
+/* Each bubble: size, horizontal offset from logo center, timing */
+.b0 { width: 5px; height: 5px; left: -30px; top: 8px;  animation-duration: 1.55s; animation-delay: 0.10s; }
+.b1 { width: 7px; height: 7px; left:  12px; top: 4px;  animation-duration: 1.10s; animation-delay: 0.40s; }
+.b2 { width: 4px; height: 4px; left:  38px; top: 14px; animation-duration: 1.70s; animation-delay: 0.00s; }
+.b3 { width: 6px; height: 6px; left: -14px; top: 20px; animation-duration: 1.30s; animation-delay: 0.70s; }
+.b4 { width: 3px; height: 3px; left:  24px; top: 8px;  animation-duration: 1.60s; animation-delay: 0.20s; }
+.b5 { width: 8px; height: 8px; left: -44px; top: 12px; animation-duration: 1.00s; animation-delay: 0.90s; }
+.b6 { width: 4px; height: 4px; left:   6px; top: 18px; animation-duration: 1.80s; animation-delay: 0.50s; }
+.b7 { width: 5px; height: 5px; left:  48px; top: 5px;  animation-duration: 1.20s; animation-delay: 0.30s; }
+.b8 { width: 3px; height: 3px; left: -22px; top: 22px; animation-duration: 1.90s; animation-delay: 0.80s; }
+.b9 { width: 6px; height: 6px; left:  30px; top: 15px; animation-duration: 0.95s; animation-delay: 0.60s; }
+
+@keyframes introBubbleRise {
+    0%   { opacity: 0;    transform: translateY(30px)  scale(0.3); }
+    15%  { opacity: 0.85; transform: translateY(10px)  scale(1);   }
+    75%  { opacity: 0.5;  }
+    100% { opacity: 0;    transform: translateY(-95px) scale(0.4); }
+}

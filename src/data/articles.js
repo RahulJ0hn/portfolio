@@ -6,7 +6,7 @@ function article_1() {
 	return {
 		date: "Jan 2024 – Present",
 		title: "Software Developer (Full-Time) at OptiSol Business Solutions",
-		description: "As a Software Developer at OptiSol, I developed GenAI-powered tools, including test case generators, code migration systems, and internal developer automation platforms, using React.js, FastAPI, and AWS Bedrock.",
+		description: "As a Software Engineer in the iBeam team at OptiSol, I build agents and tools to leverage modernisation and support developers — including test case generators, code migration systems, and developer automation platforms using React.js, FastAPI, and AWS Bedrock.",
 		keywords: [
 			"OptiSol",
 			"Software Developer",
@@ -33,7 +33,7 @@ function article_1() {
 			<React.Fragment>
 				<div className="article-content">
 					<div className="paragraph">
-						At OptiSol, I work on next-gen AI automation systems used internally by developers to boost productivity. I've built tools like <strong>unit test case generators</strong> using LLMs, a PowerBuilder-to-React migration assistant, and document generation systems, all leveraging <strong>Claude (via AWS Bedrock)</strong>, <strong>FastAPI</strong>, and <strong>React.js</strong>. These tools streamlined repetitive tasks, increased code quality, and contributed to product delivery acceleration. I also contributed to internal DevEx enhancements and participated in AI prompt engineering for scalable logic handling.
+						I work in <strong>iBeam</strong>, an internal product team at OptiSol that builds agents and tools to leverage modernisation and support developers. I've built tools like <strong>unit test case generators</strong> using LLMs, a PowerBuilder-to-React migration assistant, and document generation systems, all leveraging <strong>Claude (via AWS Bedrock)</strong>, <strong>FastAPI</strong>, and <strong>React.js</strong>. These tools streamlined repetitive tasks, increased code quality, and contributed to product delivery acceleration. I also contributed to internal DevEx enhancements and participated in AI prompt engineering for scalable logic handling.
 					</div>
 					<a href="https://www.optisolbusiness.com/">Company Website</a>
 					<img src={image2} alt="OptiSol Work" className="randImage" />

@@ -1,16 +1,55 @@
 @import "../../data/styles.css";
 
+/* ─── Background orbs ──────────────────────────────────── */
+.hero-bg {
+	position: fixed;
+	inset: 0;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 0;
+}
+
+.hero-orb {
+	position: absolute;
+	border-radius: 50%;
+	filter: blur(80px);
+	opacity: 0.18;
+	pointer-events: none;
+	animation: floatOrb 18s ease-in-out infinite;
+}
+
+.hero-orb-1 {
+	width: 500px;
+	height: 500px;
+	background: radial-gradient(circle, #00e5a0 0%, transparent 70%);
+	top: -100px;
+	right: 10%;
+	animation-delay: 0s;
+}
+
+.hero-orb-2 {
+	width: 400px;
+	height: 400px;
+	background: radial-gradient(circle, #f4a261 0%, transparent 70%);
+	bottom: 10%;
+	left: 5%;
+	animation-delay: -8s;
+}
+
+/* ─── Layout ──────────────────────────────────────────── */
 .homepage-logo-container {
 	display: flex;
 	justify-content: left;
 	align-items: center;
 	padding-top: 130px;
+	animation: fadeIn 0.5s ease both;
 }
 
 .homepage-container {
 	padding-top: 25px;
 }
 
+/* ─── Hero first area ─────────────────────────────────── */
 .homepage-first-area {
 	display: flex;
 	justify-content: space-between;
@@ -25,31 +64,142 @@
 
 .homepage-title {
 	width: 85% !important;
+	animation: fadeUp 0.75s var(--ease-out-expo) 0.1s both;
 }
 
 .homepage-subtitle {
 	width: 85% !important;
+	animation: fadeUp 0.75s var(--ease-out-expo) 0.25s both;
 }
 
+/* Accent line under the title */
+.homepage-title::after {
+	content: "";
+	display: block;
+	width: 48px;
+	height: 3px;
+	background: var(--accent);
+	border-radius: 2px;
+	margin-top: 18px;
+	animation: slideRight 0.6s var(--ease-out-expo) 0.8s both;
+	transform-origin: left;
+}
+
+/* ─── Intro pending: freeze all content until loader done ─ */
+.intro-pending .homepage-title,
+.intro-pending .homepage-subtitle,
+.intro-pending .homepage-first-area-right-side,
+.intro-pending .homeIcon,
+.intro-pending .homepage-projects,
+.intro-pending .homepage-after-title {
+	animation: none !important;
+	opacity: 0;
+}
+
+/* ─── Content revealed: fresh staggered entrance ──────── */
+.content-revealed .homepage-first-area-right-side {
+	animation: fadeUp 0.65s var(--ease-out-expo) 0s both;
+}
+.content-revealed .homepage-title {
+	animation: fadeUp 0.65s var(--ease-out-expo) 0.12s both;
+}
+.content-revealed .homepage-subtitle {
+	animation: fadeUp 0.65s var(--ease-out-expo) 0.26s both;
+}
+.content-revealed .homeIcon {
+	animation: fadeUp 0.65s var(--ease-out-expo) 0.38s both;
+}
+.content-revealed .homepage-projects {
+	animation: fadeUp 0.65s var(--ease-out-expo) 0.45s both;
+}
+.content-revealed .homepage-after-title {
+	animation: fadeUp 0.65s var(--ease-out-expo) 0.52s both;
+}
+
+/* ─── Desktop: profile appears through parent fadeUp ─────
+   No separate spring — the right-side fadeUp is the reveal */
+.homepage-image-wrapper.profile-spring {
+	animation: none;
+}
+
+/* ─── Mobile: crumpled-paper spring from icon origin ─────
+   Applies only on small screens.  The paper "pops" out of
+   the logo (crumpled, rotated, blurred) then flies to the
+   profile slot and unfolds into the photo.                */
+@media (max-width: 1024px) {
+	/* Cancel parent fadeUp — the paper animation owns reveal */
+	.content-revealed .homepage-first-area-right-side.spring-active {
+		animation: none !important;
+		opacity: 1;
+	}
+
+	@keyframes profileCrumpledReveal {
+		0% {
+			opacity: 0.45;
+			border-radius: 6px;
+			filter: blur(2px) saturate(0.5);
+			transform:
+				translate(var(--spring-ox, 0px), var(--spring-oy, 0px))
+				scale(var(--spring-os, 0.1))
+				rotate(-24deg)
+				skewX(20deg)
+				skewY(10deg);
+		}
+		100% {
+			opacity: 1;
+			border-radius: 24px;
+			filter: blur(0px) saturate(1);
+			transform: translate(0, 0) scale(1) rotate(0deg) skewX(0deg) skewY(0deg);
+		}
+	}
+
+	.homepage-image-wrapper.profile-spring {
+		animation: profileCrumpledReveal 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+	}
+}
+
+/* ─── Profile image ──────────────────────────────────── */
 .homepage-first-area-right-side {
 	display: flex;
 	align-items: center;
+	animation: fadeUp 0.75s var(--ease-out-expo) 0.15s both;
 }
 
 .homepage-image-container {
-	width: 370px;
-	height: 370px;
+	width: 300px;
+	height: 300px;
 }
 
 .homepage-image-wrapper {
 	overflow: hidden;
-	border-radius: 50%;
-	box-shadow:3px 2px 10px rgba(0, 0, 0, 0.286) ;
-	
+	border-radius: 24px;
+	border: 1px solid var(--border);
+	box-shadow:
+		0 0 0 1px var(--border),
+		0 24px 60px rgba(0, 0, 0, 0.5),
+		0 0 40px var(--accent-glow);
+	transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.homepage-image-wrapper:hover {
+	box-shadow:
+		0 0 0 1px var(--border-accent),
+		0 28px 70px rgba(0, 0, 0, 0.6),
+		0 0 60px var(--accent-glow);
+	transform: translateY(-4px) scale(1.01);
 }
 
 .homepage-image-wrapper img {
 	width: 100%;
+	display: block;
+}
+
+/* ─── Social icons row ───────────────────────────────── */
+.homeIcon {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	animation: fadeUp 0.75s var(--ease-out-expo) 0.4s both;
 }
 
 .homepage-socials {
@@ -57,26 +207,86 @@
 	justify-content: left;
 	align-items: center;
 	padding-top: 30px;
+	gap: 4px;
 }
 
 .homepage-social-icon {
-	padding-right: 20px;
-	font-size: 25px;
-	transition: color 0.2s ease-in-out;
+	font-size: 20px;
+	padding: 10px;
 	color: var(--secondary-color);
+	border-radius: 10px;
+	border: 1px solid transparent;
+	transition: color var(--transition), background var(--transition),
+	            border-color var(--transition), transform 0.2s ease;
+	display: block;
 }
 
 .homepage-social-icon:hover {
-	color: var(--primary-color);
+	color: var(--accent);
+	background: var(--accent-dim);
+	border-color: var(--border-accent);
+	transform: translateY(-2px);
 }
 
-.homepage-after-title {
+/* ─── Resume button ──────────────────────────────────── */
+.resumeButton {
+	height: 46px;
+	background: transparent;
+	border: 1px solid var(--border-accent);
+	border-radius: 12px;
+	padding: 0 20px;
+	cursor: pointer;
+	transition: background var(--transition), box-shadow var(--transition),
+	            border-color var(--transition), transform 0.2s ease;
+	position: relative;
+	overflow: hidden;
+}
+
+.resumeButton::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, transparent, rgba(0,229,160,0.08), transparent);
+	transform: translateX(-100%);
+	transition: transform 0.5s ease;
+}
+
+.resumeButton:hover::before { transform: translateX(100%); }
+
+.resumeButton:hover {
+	background: var(--accent-dim);
+	border-color: var(--accent);
+	box-shadow: 0 0 20px var(--accent-glow);
+	transform: translateY(-2px);
+}
+
+.inBtn {
 	display: flex;
+	align-items: center;
+	text-decoration: none;
+	gap: 8px;
 }
 
+.downloadIcon { width: 16px; opacity: 0.9; filter: brightness(0) saturate(100%) invert(79%) sepia(43%) saturate(500%) hue-rotate(110deg) brightness(100%); }
+
+.inTxt {
+	color: var(--accent);
+	font-weight: 600;
+	font-size: 14px;
+	font-family: var(--secondary-font);
+	letter-spacing: 0.02em;
+	margin: 0;
+}
+
+/* ─── Projects section ───────────────────────────────── */
 .homepage-projects {
 	flex-basis: 300px;
 	padding-top: 40px;
+}
+
+/* ─── After-title section ────────────────────────────── */
+.homepage-after-title {
+	display: flex;
 }
 
 .homepage-articles {
@@ -85,105 +295,44 @@
 	margin-left: -30px;
 }
 
-.homepage-article {
-	padding-bottom: 5px;
-}
-.resumeButton{
-	height: 50px;
-	background-color: #F4D150;
-	box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2);
-	border-radius: 10px;
-	padding-left: 20px;
-	padding-right: 20px;
-	border: none;
- 	cursor: pointer;
-	transition: background-color 0.3s ease;
-}
-.resumeButton:hover{
-	background-color: #edbd0e;
-}
+.homepage-article { padding-bottom: 5px; }
+
 .homepage-works {
 	flex-basis: 600px;
 	padding-top: 30px;
 }
-.downloadIcon{
-	width: 20px;
-	margin-right: 7px;
+
+/* ─── Responsive ─────────────────────────────────────── */
+@media (min-width: 1025px) {
+	.homeIcon { width: 55%; }
 }
-.inBtn{
-	display: flex;
-	align-items: center;
-	text-decoration: none;
-}
-.inTxt{
-	color: black;
-	font-weight: 500;
-}
-.homeIcon{
-	display: flex;
-	justify-content: space-between;
-	align-items:flex-end;
-}
-@media (min-width:1025px) {
-	.homeIcon{
-		width: 55%;
-	}
-}
+
 @media (max-width: 1024px) {
-	.homepage-first-area {
-		flex-direction: column;
-	}
-	.homeIcon{
-		width: 60%;
-	}
+	.homepage-first-area { flex-direction: column; }
+	.homeIcon { width: 100%; }
+	.homepage-logo-container { padding-top: 90px; }
 
 	.homepage-first-area-left-side {
 		display: flex;
-		flex-direction: column; /* Changed: set direction to column */
+		flex-direction: column;
 		align-items: flex-start;
 		width: 100%;
 		order: 2;
 	}
 
-	.homepage-title {
-		width: 100% !important;
-		margin-top: 20px;
-		order: 2;
-	}
+	.homepage-title    { width: 100% !important; margin-top: 16px; order: 2; }
+	.homepage-subtitle { width: 100% !important; margin-top: 10px; order: 3; }
 
-	.homepage-subtitle {
-		width: 100% !important;
-		margin-top: 10px;
-		order: 3;
-	}
+	.homepage-first-area-right-side { width: 100%; order: 1; display: flex; justify-content: center; }
+	.homepage-image-container { padding-top: 20px; padding-bottom: 12px; margin-left: 0; order: 1; width: 180px; height: 180px; }
+	.homepage-after-title { flex-direction: column; }
+	.homepage-projects { flex-basis: auto; }
+	.homepage-articles { flex-basis: auto; }
+	.homepage-works    { flex-basis: auto; margin-left: -25px; margin-right: -25px; }
+}
 
-	.homepage-first-area-right-side {
-		width: 100%;
-		order: 1;
-	}
-
-	.homepage-image-container {
-		padding-top: 50px;
-		padding-bottom: 50px;
-		margin-left: 10px;
-		order: 1;
-	}
-
-	.homepage-after-title {
-		flex-direction: column;
-	}
-
-	.homepage-projects {
-		flex-basis: auto;
-	}
-
-	.homepage-articles {
-		flex-basis: auto;
-	}
-
-	.homepage-works {
-		flex-basis: auto;
-		margin-left: -25px;
-		margin-right: -25px;
-	}
+@media (max-width: 600px) {
+	.homepage-logo-container { padding-top: 80px; }
+	.homepage-image-container { width: 140px; height: 140px; padding-top: 14px; padding-bottom: 8px; }
+	.homeIcon { flex-direction: column; align-items: flex-start; gap: 14px; width: 100%; }
 }

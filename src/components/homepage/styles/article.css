@@ -1,58 +1,63 @@
 @import "../../../data/styles.css";
 
-.homepage-article {
+.homepage-article-wrap {
 	width: 90%;
-	mix-blend-mode: normal;
-	border-radius: 20px;
-	opacity: 0.8;
+	border-radius: 12px;
+	border: 1px solid transparent;
+	transition: background var(--transition), border-color var(--transition),
+	            transform 0.2s ease;
 }
 
-.homepage-article:hover {
-	background: #fafafa;
-	opacity: 1;
-	transition: background-color 0.3s ease-in-out;
+.homepage-article-wrap:hover {
+	background: var(--bg-card);
+	border-color: var(--border);
+	transform: translateX(4px);
 }
 
 .homepage-article-content {
-	padding: 30px;
+	padding: 20px 24px;
 }
 
 .homepage-article-date {
-	opacity: 1;
-	color: var(--tertiary-color);
-	font-size: 12px;
-	margin-bottom: 1em;
+	color: var(--accent);
+	font-size: 11px;
+	font-family: var(--secondary-font);
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	margin-bottom: 8px;
 }
 
 .homepage-article-title {
-	opacity: 1;
 	color: var(--primary-color);
-	font-size: 16px;
-	margin-bottom: 1em;
+	font-size: 15px;
+	font-family: var(--secondary-font);
 	font-weight: 700;
+	margin-bottom: 8px;
+	letter-spacing: -0.01em;
 }
 
 .homepage-article-description {
-	opacity: 1;
 	color: var(--secondary-color);
 	font-size: 12px;
-	line-height: 1.5;
+	line-height: 1.65;
 }
 
 .homepage-article-link {
-	opacity: 1;
-	padding-top: 20px;
-	font-size: 15px;
+	padding-top: 14px;
+	font-size: 13px;
 	font-weight: 700;
 }
 
 .homepage-article-link a {
 	color: var(--link-color);
 	text-decoration: none;
+	font-family: var(--secondary-font);
+	transition: opacity var(--transition);
 }
 
+.homepage-article-link a:hover { opacity: 0.75; }
+
 @media (max-width: 600px) {
-	.homepage-article {
-		width: 100%;
-	}
+	.homepage-article-wrap { width: 100%; }
 }

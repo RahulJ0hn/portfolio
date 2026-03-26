@@ -1,3 +1,5 @@
+@import "../../data/styles.css";
+
 .about-logo-container {
 	display: flex;
 	justify-content: left;
@@ -7,10 +9,11 @@
 .about-logo {
 	display: flex;
 	position: fixed;
-	border: 1px solid white;
+	border: 1px solid var(--border);
 	border-radius: 50%;
-	box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.25);
+	box-shadow: 0 0 20px var(--accent-glow);
 	top: 4vh;
+	background: var(--bg-secondary);
 }
 
 .about-container {
@@ -31,10 +34,12 @@
 
 .about-title {
 	width: 100% !important;
+	animation: fadeUp 0.7s var(--ease-out-expo) 0.1s both;
 }
 
 .about-subtitle {
 	width: 80% !important;
+	animation: fadeUp 0.7s var(--ease-out-expo) 0.25s both;
 }
 
 .about-left-side {
@@ -44,15 +49,24 @@
 }
 
 .about-image-container {
-	width: 370px;
+	width: 260px;
+	animation: fadeUp 0.7s var(--ease-out-expo) 0.15s both;
 }
 
 .about-image-wrapper {
 	display: inline-block;
 	overflow: hidden;
 	width: 100%;
-	border-radius: 10%;
-	transform: rotate(3deg);
+	border-radius: 16px;
+	border: 1px solid var(--border);
+	box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px var(--accent-glow);
+	transform: rotate(2deg);
+	transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.about-image-wrapper:hover {
+	transform: rotate(0deg) scale(1.02);
+	box-shadow: 0 24px 60px rgba(0,0,0,0.6), 0 0 50px var(--accent-glow);
 }
 
 .about-image-wrapper img {
@@ -61,8 +75,9 @@
 }
 
 .about-socials {
-	padding-top: 50px;
-	padding-bottom: 50px;
+	padding-top: 40px;
+	padding-bottom: 40px;
+	animation: fadeUp 0.7s var(--ease-out-expo) 0.35s both;
 }
 
 .about-socials-mobile {
@@ -70,48 +85,18 @@
 }
 
 @media (max-width: 1024px) {
-	.about-logo {
-		z-index: 100;
-	}
-
-	.about-main {
-		flex-direction: column;
-	}
-
-	.about-subtitle {
-		padding-top: 20px !important;
-	}
-
-	.about-left-side {
-		flex-basis: 100%;
-		order: 1;
-	}
-
-	.about-right-side {
-		flex-basis: 100%;
-		order: 2;
-	}
-
-	.about-image-container {
-		padding-bottom: 40px;
-	}
-
-	.about-socials {
-		display: none;
-	}
-
-	.about-socials-mobile {
-		padding-top: 30px;
-		display: flex;
-	}
+	.about-logo { z-index: 100; }
+	.about-main { flex-direction: column; }
+	.about-subtitle { padding-top: 20px !important; }
+	.about-left-side  { flex-basis: 100%; order: 1; }
+	.about-right-side { flex-basis: 100%; order: 2; }
+	.about-image-container { padding-bottom: 40px; }
+	.about-socials { display: none; }
+	.about-socials-mobile { padding-top: 30px; display: flex; }
 }
 
 @media (max-width: 600px) {
-	.about-container {
-		padding-top: 60px;
-	}
-
-	.about-image-container {
-		width: 80%;
-	}
+	.about-container { padding-top: 60px; }
+	.about-image-container { width: 80%; }
+	.about-subtitle { width: 100% !important; }
 }

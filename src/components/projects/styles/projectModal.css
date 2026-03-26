@@ -1,0 +1,228 @@
+@import "../../../data/styles.css";
+
+/* ─── Backdrop ──────────────────────────────────────────── */
+@keyframes backdropIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+@keyframes backdropOut {
+    from { opacity: 1; }
+    to   { opacity: 0; }
+}
+@keyframes panelIn {
+    from { opacity: 0; transform: translateY(40px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+@keyframes panelOut {
+    from { opacity: 1; transform: translateY(0)    scale(1);    }
+    to   { opacity: 0; transform: translateY(40px) scale(0.97); }
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 5, 15, 0.85);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: backdropIn 0.25s ease both;
+}
+
+.modal-backdrop.modal-closing {
+    animation: backdropOut 0.3s ease both;
+}
+
+/* ─── Panel ─────────────────────────────────────────────── */
+.modal-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    position: relative;
+    box-shadow:
+        0 0 0 1px var(--border),
+        0 40px 80px rgba(0, 0, 0, 0.7),
+        0 0 60px rgba(0, 229, 160, 0.06);
+    animation: panelIn 0.32s var(--ease-out-expo) both;
+    scrollbar-width: thin;
+    scrollbar-color: var(--tertiary-color) transparent;
+}
+
+.modal-panel.modal-panel-closing {
+    animation: panelOut 0.3s var(--ease-out-expo) both;
+}
+
+/* ─── Preview banner ─────────────────────────────────────── */
+.modal-preview {
+    height: 180px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 20px 20px 0 0;
+}
+
+/* Dot pattern overlay */
+.modal-preview-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+.modal-preview-screenshot {
+    background: #000;
+    padding: 0;
+}
+
+.modal-screenshot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    display: block;
+}
+
+.modal-screenshot-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 40%, rgba(10, 10, 20, 0.5) 100%);
+    pointer-events: none;
+}
+
+/* ─── Close button ───────────────────────────────────────── */
+.modal-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    width: 32px;
+    height: 32px;
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    color: var(--secondary-color);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: background var(--transition), color var(--transition),
+                border-color var(--transition), transform 0.2s ease;
+    z-index: 2;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--primary-color);
+    border-color: rgba(255,255,255,0.15);
+    transform: scale(1.1);
+}
+
+/* ─── Content ────────────────────────────────────────────── */
+.modal-content {
+    padding: 28px;
+}
+
+.modal-title {
+    font-family: var(--secondary-font);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin: 0 0 14px;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+.modal-description {
+    color: var(--secondary-color);
+    font-size: 14px;
+    line-height: 1.75;
+    margin: 0 0 22px;
+}
+
+/* ─── Tech tags ──────────────────────────────────────────── */
+.modal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 28px;
+}
+
+.modal-tag {
+    font-size: 11px;
+    font-family: var(--secondary-font);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-dim);
+    border: 1px solid var(--border-accent);
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+/* ─── Links ──────────────────────────────────────────────── */
+.modal-links {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.modal-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: var(--secondary-font);
+    font-weight: 700;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: transform 0.2s ease, box-shadow var(--transition),
+                background var(--transition), border-color var(--transition);
+}
+
+.modal-link:hover {
+    transform: translateY(-2px);
+}
+
+.modal-link-primary {
+    background: var(--accent);
+    color: #07070f;
+    border: 1px solid var(--accent);
+}
+
+.modal-link-primary:hover {
+    box-shadow: 0 8px 24px rgba(0, 229, 160, 0.4);
+}
+
+.modal-link-secondary {
+    background: transparent;
+    color: var(--primary-color);
+    border: 1px solid var(--border);
+}
+
+.modal-link-secondary:hover {
+    background: var(--bg-card-hover);
+    border-color: rgba(255,255,255,0.15);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 600px) {
+    .modal-panel    { border-radius: 16px; }
+    .modal-preview  { height: 140px; }
+    .modal-content  { padding: 20px; }
+    .modal-title    { font-size: 18px; }
+    .modal-links    { flex-direction: column; }
+    .modal-link     { justify-content: center; }
+}

@@ -1,14 +1,32 @@
 :root {
-	/* ------- colors ------- */
-	--primary-color: #27272a;
-	--secondary-color: #65656d;
-	--tertiary-color: #acacb4;
-	--quaternary-color: #e4e4e7;
-	--link-color: #14b8a6;
-	/* ---------------------- */
+	/* ---- dark palette ---- */
+	--bg-primary:      #07070f;
+	--bg-secondary:    #0e0e1c;
+	--bg-card:         #111122;
+	--bg-card-hover:   #181830;
 
-	/* ------- fonts ------- */
-	--primary-font: "Heebo", sans-serif;
-	--secondary-font: "Roboto", sans-serif;
-	/* --------------------- */
+	/* ---- text ---- */
+	--primary-color:   #ece8e1;
+	--secondary-color: #7a7f9a;
+	--tertiary-color:  #3c4060;
+	--quaternary-color:#1a1a2e;
+
+	/* ---- accent ---- */
+	--link-color:      #00e5a0;
+	--accent:          #00e5a0;
+	--accent-warm:     #f4a261;
+	--accent-dim:      rgba(0, 229, 160, 0.10);
+	--accent-glow:     rgba(0, 229, 160, 0.25);
+
+	/* ---- borders ---- */
+	--border:          rgba(255, 255, 255, 0.06);
+	--border-accent:   rgba(0, 229, 160, 0.30);
+
+	/* ---- fonts ---- */
+	--primary-font:    "DM Mono", monospace;
+	--secondary-font:  "Syne", sans-serif;
+
+	/* ---- transitions ---- */
+	--ease-out-expo:   cubic-bezier(0.16, 1, 0.3, 1);
+	--transition:      0.35s var(--ease-out-expo);
 }

@@ -1,34 +1,45 @@
 @import "../../../data/styles.css";
 
 .card {
-	mix-blend-mode: normal;
-	border-radius: 20px;
-	outline: 2px solid #f4f4f5;
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	transition: border-color var(--transition), box-shadow var(--transition);
+	animation: fadeUp 0.6s var(--ease-out-expo) 0.2s both;
+}
+
+.card:hover {
+	border-color: rgba(255, 255, 255, 0.1);
+	box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
 }
 
 .card-container {
-	padding: 30px;
-	padding-bottom: 5px;
+	padding: 28px;
+	padding-bottom: 8px;
 }
 
 .card-header {
 	display: flex;
 	align-items: center;
+	gap: 12px;
 }
 
 .card-icon {
-	font-size: 15px;
-	color: var(--tertiary-color);
+	font-size: 14px;
+	color: var(--accent);
+	opacity: 0.8;
 }
 
 .card-title {
 	color: var(--secondary-color);
-	font-size: 14px;
-	padding-left: 20px;
-	font-weight: 650;
+	font-size: 13px;
+	font-weight: 700;
+	font-family: var(--secondary-font);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
 }
 
 .card-body {
-	padding-top: 40px;
-	font-size: 15px;
+	padding-top: 32px;
+	font-size: 14px;
 }

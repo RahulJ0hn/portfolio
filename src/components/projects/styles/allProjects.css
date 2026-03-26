@@ -1,22 +1,31 @@
+@import "../../../data/styles.css";
+
 .all-projects-container {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    padding-top: 30px;
-    padding-bottom: 30px;
-    margin-left: -35px;
-    margin-right: -35px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	padding-top: 30px;
+	padding-bottom: 30px;
+	margin-left: -10px;
+	margin-right: -10px;
+	gap: 0;
 }
 
 .all-projects-project {
-    width: calc(100% / 3);
-    box-sizing: border-box;
-    padding: 10px;
-    overflow: hidden;
+	width: calc(100% / 2);
+	box-sizing: border-box;
+	padding: 10px;
+	overflow: hidden;
 }
 
+/* Staggered entrance animations */
+.all-projects-project:nth-child(1) .project { animation-delay: 0.05s; }
+.all-projects-project:nth-child(2) .project { animation-delay: 0.15s; }
+.all-projects-project:nth-child(3) .project { animation-delay: 0.25s; }
+.all-projects-project:nth-child(4) .project { animation-delay: 0.35s; }
+.all-projects-project:nth-child(5) .project { animation-delay: 0.45s; }
+.all-projects-project:nth-child(6) .project { animation-delay: 0.55s; }
+
 @media (max-width: 600px) {
-    .all-projects-project {
-        width: calc(100% / 2);
-    }
+	.all-projects-project { width: 100%; }
 }

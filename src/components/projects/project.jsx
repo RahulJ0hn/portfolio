@@ -1,38 +1,43 @@
 import React from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLink } from "@fortawesome/free-solid-svg-icons";
 import "./styles/project.css";
 
-const Project = (props) => {
-    const { title, description, linkText, link, sourceCode } = props;
-
+const Project = ({ title, description, gradient, preview, tech, onClick }) => {
     return (
-        <React.Fragment>
-            <div className="project">
-                <div className="project-container">
-                    <a href={link} target="_blank" rel="noopener noreferrer" className="main-link">
-                        <div className="project-title">{title}</div>
-                        <div className="project-description">{description}</div>
-                        <div className="project-link">
-                            <div className="project-link-text">{linkText}</div>
-                            <div className="project-link-icon">
-                                <FontAwesomeIcon icon={faLink} />
-                            </div>
-                        </div>
-                    </a>
-                    {sourceCode && (
-                        <a href={sourceCode} target="_blank" rel="noopener noreferrer" className="source-link">
-                            <div className="project-link">
-                                <div className="project-link-text">Source Code</div>
-                                <div className="project-link-icon">
-                                    <FontAwesomeIcon icon={faLink} />
-                                </div>
-                            </div>
-                        </a>
-                    )}
+        <div className="project" onClick={onClick} role="button" tabIndex={0}
+            onKeyDown={(e) => e.key === "Enter" && onClick()}>
+
+            {/* Preview: screenshot if available, else gradient */}
+            {preview ? (
+                <div className="project-preview project-preview-screenshot">
+                    <img src={preview} alt={`${title} preview`} className="project-screenshot" />
+                    <div className="project-screenshot-overlay" />
+                </div>
+            ) : (
+                <div className="project-preview" style={{ background: gradient || "linear-gradient(135deg, #111122, #1a1a3e)" }}>
+                    <div className="project-preview-pattern" />
+                </div>
+            )}
+
+            <div className="project-container">
+                <div className="project-title">{title}</div>
+                <div className="project-description">{description}</div>
+
+                {tech && (
+                    <div className="project-tech-row">
+                        {tech.slice(0, 3).map((t) => (
+                            <span key={t} className="project-tech-tag">{t}</span>
+                        ))}
+                        {tech.length > 3 && (
+                            <span className="project-tech-more">+{tech.length - 3}</span>
+                        )}
+                    </div>
+                )}
+
+                <div className="project-cta">
+                    Click to explore <span className="project-cta-arrow">↗</span>
                 </div>
             </div>
-        </React.Fragment>
+        </div>
     );
 };
 

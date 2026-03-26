@@ -1,71 +1,73 @@
 const INFO = {
     main: {
-        title: "Welcome to Portfolio",
+        title: "Rahul John J | Portfolio",
         name: "Rahul John J",
         email: "rahuljohn1211@gmail.com",
         logo: "../logo.png",
     },
     socials: {
-        twitter: "https://twitter.com/",
         github: "https://github.com/RahulJ0hn",
         linkedin: "https://linkedin.com/in/raon-j",
-        instagram: "https://www.instagram.com/_raon_j/",
-        stackoverflow: "https://stackoverflow.com/users/14584724/rahul-john",
-        facebook: "https://facebook.com/",
+        leetcode: "https://leetcode.com/u/msdrahuljohn/",
     },
     homepage: {
-        title: "Software Engineer.",
-        description:"As a software developer with 1.2 years of industry experience and a B.E. in Electronics and Communication Engineering from St. Joseph's Institute of Technology (CGPA 8), I specialize in full-stack development with hands-on expertise in MERN and Python. I've built and deployed scalable web applications, including GenAI-powered tools, modern UI dashboards, and responsive front-end systems. Passionate about solving real-world problems with clean, maintainable code, I aim to contribute to high-impact product teams in fast-paced, innovation-driven environments."
+        title: "Full-Stack AI Engineer.",
+        description:
+            "Software Engineer with 1.8+ years of experience at Optisol Business Solutions, designing and building scalable full-stack solutions across the entire SDLC. I specialise in the MERN stack, FastAPI, and Python microservices, with production experience in PostgreSQL, AWS, Docker, and CI/CD pipelines. Passionate about clean code, performance, and shipping software that genuinely works.",
     },
     about: {
-        title: "I'm Rahul John J — Full Stack & AI Tooling Developer from Chennai.",
-        description: "I'm a software engineer with 1.2 years of experience at OptiSol, where I build GenAI-powered automation tools, unit test generators, and internal developer platforms. I specialize in full stack development with React.js, FastAPI, and AWS Bedrock. My personal project 'Clarifi' — an AI-powered web monitoring and summarization tool — demonstrates my ability to design, deploy, and scale impactful applications. With a strong foundation in Python, cloud-native tooling, and developer experience (DX), I'm passionate about building smart, modular systems that solve real problems. Always open to collaboration and learning — let's build something exceptional together.",
-      }
-,      
+        title: "I'm Rahul John J, based in Chennai, India.",
+        description:
+            "Software Engineer at Optisol Business Solutions with 1.8+ years of experience applying scientific and analytical methods to build and optimise scalable software solutions. I specialise in full-stack development across the MERN stack, FastAPI, and Python, with production experience in PostgreSQL, AWS (EC2, S3), Docker, and GitHub Actions CI/CD. I hold a B.E. in Electronics & Communication Engineering from St. Joseph's Institute of Technology, Chennai (May 2024). I enjoy writing clean, maintainable code, mentoring junior engineers, and solving real engineering problems — from redesigning query execution plans to building multi-agent AI systems.",
+    },
     articles: {
-        title: "Inspiring Innovation: Pushing Boundaries Forward",
-        description: "Sharing my professional journey: Dive into my experiences in programming, leadership, product design, and beyond."
+        title: "Thinking in Systems: Notes from the Engineering Trenches",
+        description:
+            "Sharing my journey as a software engineer — from debugging microservices to designing APIs, building AI-powered tools, and leading code reviews.",
     },
     projects: [
         {
-            title: "Clarifi – AI-Powered Web Monitoring Tool",
-            description: "Clarifi is a full-stack AI tool that lets users monitor website changes, generate smart summaries, and answer queries using Claude via Bedrock. Built with React.js, FastAPI, Zustand, Clerk, and deployed on Railway.",
-            logo: "https://cdn.jsdelivr.net/npm/programming-languages-logos/src/python/python.png",
+            title: "Agentic SQL Assistant",
+            description:
+                "Built a production-ready multi-agent LLM system that converts natural language to SQL, enabling non-technical users to query databases without writing a single line of SQL. Implemented structured error handling, automated testing, and monitoring for zero critical failures in live sessions.",
+            preview: require("./preview_sql_agent.png"),
+            gradient: "linear-gradient(135deg, #0a0820 0%, #1a0a4a 45%, #0d3060 75%, #00b07a 100%)",
+            tech: ["Python", "FastAPI", "React.js", "TypeScript", "REST APIs", "LLM"],
             linkText: "Live Demo",
-            sourceCode: "https://github.com/RahulJ0hn/Clarifi.git",
+            link: "https://sql-agent-neon.vercel.app/",
+            sourceCode: "https://github.com/RahulJ0hn/SQLAgent.git",
+        },
+        {
+            title: "Intelligent Expense Tracker",
+            description:
+                "Full-stack expense tracking application with normalised PostgreSQL schemas, ACID-compliant transactions, secure authentication, and Jest unit tests. Designed for concurrent users with zero data integrity issues.",
+            preview: require("./preview_expense_tracker.png"),
+            gradient: "linear-gradient(135deg, #051520 0%, #0a2a3a 45%, #0d4a30 75%, #22c55e 100%)",
+            tech: ["React.js", "Next.js", "TypeScript", "PostgreSQL", "Jest"],
+            linkText: "Live Demo",
+            link: "https://expense-trackerai-phi.vercel.app/",
+            sourceCode: "https://github.com/RahulJ0hn/Expense-Tracker.git",
+        },
+        {
+            title: "Clarifi – AI Web Monitor",
+            description:
+                "Full-stack AI tool that monitors website changes, generates smart summaries, and answers queries using Claude via AWS Bedrock. Built with React.js, FastAPI, Zustand, and Clerk.",
+            gradient: "linear-gradient(135deg, #12042a 0%, #2a0a50 45%, #4a1060 75%, #a855f7 100%)",
+            tech: ["React.js", "FastAPI", "AWS Bedrock", "Zustand", "Clerk"],
+            linkText: "Live Demo",
             link: "https://clarifi-production-535f.up.railway.app/",
-          },
+            sourceCode: "https://github.com/RahulJ0hn/Clarifi.git",
+        },
         {
-            title: "Laundry Service WebApp (DOBBY)",
-            description: "Dobby: Your mobile laundry solution! MERN stack tech connects you to services. Schedule pickups with ease. Fresh clothes, hassle-free!",
-            logo: "https://cdn.jsdelivr.net/npm/programming-languages-logos/src/javascript/javascript.png",
+            title: "Laundry Service App (DOBBY)",
+            description:
+                "MERN stack laundry platform connecting users to local services. Schedule pickups, track orders, and manage deliveries — all from a single web app.",
+            preview: require("./preview_dobby.png"),
+            gradient: "linear-gradient(135deg, #041828 0%, #0a2a48 45%, #0d3a6a 75%, #38bdf8 100%)",
+            tech: ["MongoDB", "Express.js", "React.js", "Node.js"],
             linkText: "View Project",
-            sourceCode: 'https://github.com/RahulJ0hn/DOBYFE.git',
             link: "https://adorable-bombolone-905452.netlify.app/",
-        },
-        {
-            title: "DOBBY Native App",
-            description: "Discover convenience with our React Native laundry app. Connects all city laundries in one place. Schedule pickups and deliveries hassle-free. Laundry made easy.",
-            logo: "https://cdn.jsdelivr.net/npm/programming-languages-logos/src/python/python.png",
-            linkText: "View Project",
-            sourceCode: 'https://github.com/RahulJ0hn/DobyNative.git',
-            link: "https://drive.google.com/file/d/13PvUlYiVaG8XlOFZn3Sqi9QS_J8aLsfm/view",
-        },
-        {
-            title: "ChatGPT Clone",
-            description: "Meet ChatGPT Clone: Your front-end React.js replica of the revolutionary ChatGPT AI. Engage in dynamic conversations, receive instant intelligent responses, and enjoy seamless interactions. Experience the future of chatbots, simplified and accessible.",
-            logo: "https://cdn.jsdelivr.net/npm/programming-languages-logos/src/html/html.png",
-            linkText: "View Project",
-            sourceCode: 'https://github.com/RahulJ0hn/ChatGPT.git',
-            link: "https://peppy-truffle-960363.netlify.app/",
-        },
-        {
-            title: "Gold Rate Calculator",
-            description: "Empower your gold valuation process with our MERN stack Gold Rate Calculator. Input wastage, market price, and more to instantly calculate gold rates. Simplifying gold valuation like never before.",
-            logo: "https://cdn.jsdelivr.net/npm/programming-languages-logos/src/javascript/javascript.png",
-            linkText: "View Project",
-            sourceCode: 'https://github.com/RahulJ0hn/GoldRateCalculator.git',
-            link: "https://aesthetic-biscotti-d1a45d.netlify.app",
+            sourceCode: "https://github.com/RahulJ0hn/DOBYFE.git",
         },
     ],
 };

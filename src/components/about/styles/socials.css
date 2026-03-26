@@ -1,36 +1,71 @@
 @import "../../../data/styles.css";
+
+.socials {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
 .social,
 .email-wrapper {
 	display: flex;
-	padding-bottom: 20px;
+	align-items: center;
 }
 
 .social a,
 .email-wrapper a {
 	text-decoration: none;
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	padding: 10px 14px;
+	border-radius: 10px;
+	border: 1px solid transparent;
+	transition: background var(--transition), border-color var(--transition),
+	            transform 0.2s ease;
+	width: 100%;
+}
+
+.social a:hover,
+.email-wrapper a:hover {
+	background: var(--accent-dim);
+	border-color: var(--border-accent);
+	transform: translateX(4px);
 }
 
 .social-icon {
-	font-size: 15px;
+	font-size: 16px;
 	color: var(--secondary-color);
+	width: 20px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition: color var(--transition);
+	flex-shrink: 0;
+}
+
+.social a:hover .social-icon,
+.email-wrapper a:hover .social-icon {
+	color: var(--accent);
 }
 
 .social-text {
 	color: var(--secondary-color);
-	padding-left: 30px;
-	margin-top: -20px;
 	font-weight: 600;
+	font-family: var(--secondary-font);
 	font-size: 14px;
+	transition: color var(--transition);
 }
 
-.email::before {
-	content: "";
-	display: block;
-	padding-top: 20px;
-	border-top: 3px solid #f4f4f5;
-	margin-top: 20px;
+.social a:hover .social-text,
+.email-wrapper a:hover .social-text {
+	color: var(--primary-color);
 }
 
-.email-wrapper {
-	padding-top: 20px;
+.email {
+	margin-top: 6px;
+	padding-top: 6px;
+	border-top: 1px solid var(--border);
 }
+
+.email-wrapper { padding-top: 0; }

@@ -2,55 +2,42 @@ import React from "react";
 import { faBriefcase } from "@fortawesome/free-solid-svg-icons";
 
 import Card from "../common/card";
-import Guvi from './GuviIcon.png'
+import Recharga from '../../data/recharga.png';
+import Optisol from '../../data/optisol.png';
 import "./styles/works.css";
-import Udemy from './Udemy.png'
-import Infosys from './infosys.webp'
 
 const Works = () => {
 	return (
 		<div className="works">
 			<Card
 				icon={faBriefcase}
-				title="Courses"
+				title="Work Experience"
 				body={
 					<div className="works-body">
 						<div className="work">
 							<img
-								src={Guvi}
-								alt="Guvi"
+								src={Optisol}
+								alt="Optisol Business Solutions"
 								className="work-image"
 							/>
-							<div className="work-title">GUVI</div>
+							<div className="work-title">Optisol Business Solutions</div>
 							<div className="work-subtitle">
-								FullStack Development (MERN)
+								Software Engineer · iBeam Team
 							</div>
-							<div className="work-duration">Sep 2023 - Jan 2024</div>
+							<div className="work-duration">July 2024 – Present</div>
 						</div>
 
 						<div className="work">
 							<img
-								src={Udemy}
-								alt="udemy"
+								src={Recharga}
+								alt="Recharga Charging"
 								className="work-image"
 							/>
-							<div className="work-title">Udemy</div>
+							<div className="work-title">Recharga Charging</div>
 							<div className="work-subtitle">
-								Web development Bootcamp - GASP
+								Software Developer Intern
 							</div>
-							<div className="work-duration">Dec 2022 - Jan 2023</div>
-						</div>
-						<div className="work">
-							<img
-								src={Infosys}
-								alt="Infosys springboard"
-								className="work-image"
-							/>
-							<div className="work-title">Infosys SpringBoard</div>
-							<div className="work-subtitle">
-								Python Essentials
-							</div>
-							<div className="work-duration">May 2023 - July 2023</div>
+							<div className="work-duration">Dec 2023 – Feb 2024</div>
 						</div>
 					</div>
 				}
