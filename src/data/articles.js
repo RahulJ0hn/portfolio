@@ -5,15 +5,18 @@ import image2 from './optisol.png'
 function article_1() {
 	return {
 		date: "Jan 2024 – Present",
-		title: "Software Developer (Full-Time) at OptiSol Business Solutions",
-		description: "As a Software Engineer in the iBeam team at OptiSol, I build agents and tools to leverage modernisation and support developers — including test case generators, code migration systems, and developer automation platforms using React.js, FastAPI, and AWS Bedrock.",
+		title: "Agentic AI Engineer (Full-Time) at OptiSol Business Solutions",
+		description: "Building production-grade multi-agent AI systems on the iBeam platform. Designing agent graphs, RAG pipelines, and agentic tool integrations using FastAPI, AWS Bedrock, Claude API, Qdrant, Redis, and MCP/A2A protocols.",
 		keywords: [
 			"OptiSol",
-			"Software Developer",
-			"Automation",
+			"Agentic AI",
+			"iBeam",
+			"elsai",
+			"Multi-Agent",
 			"Rahul",
-			"Claude",
 			"FastAPI",
+			"AWS Bedrock",
+			"MCP",
 		],
 		style: `
 			.article-content {
@@ -33,7 +36,10 @@ function article_1() {
 			<React.Fragment>
 				<div className="article-content">
 					<div className="paragraph">
-						I work in <strong>iBeam</strong>, an internal product team at OptiSol that builds agents and tools to leverage modernisation and support developers. I've built tools like <strong>unit test case generators</strong> using LLMs, a PowerBuilder-to-React migration assistant, and document generation systems, all leveraging <strong>Claude (via AWS Bedrock)</strong>, <strong>FastAPI</strong>, and <strong>React.js</strong>. These tools streamlined repetitive tasks, increased code quality, and contributed to product delivery acceleration. I also contributed to internal DevEx enhancements and participated in AI prompt engineering for scalable logic handling.
+						I work on <strong>iBeam</strong> — a multi-agent AI product platform at OptiSol — built on the <strong>elsai</strong> in-house AI engineering stack. The elsai stack includes <strong>Agentkit</strong> (model-agnostic agent framework with multi-agent graphs, swarms, MCP, and A2A protocol support), <strong>elsai Core</strong> (embeddings, vector stores, RAG, ChromaDB), <strong>elsai ARMS</strong> (LLM observability — traces, cost, latency, evals), and <strong>elsai Instructions Manager</strong> (versioned prompt and skills management at runtime).
+					</div>
+					<div className="paragraph">
+						In this role I design and ship full-lifecycle agentic systems: from agent graph architecture and tool integration, to production RAG pipelines, semantic caching with Redis, and observability instrumentation. My day-to-day stack spans <strong>FastAPI</strong>, <strong>React.js</strong>, <strong>AWS Bedrock</strong>, <strong>Claude API</strong>, <strong>ChromaDB</strong>, <strong>Redis (redisvl)</strong>, and <strong>Docker</strong> — with protocol-level work on MCP and A2A/ACP for agent-to-agent and agent-to-tool communication.
 					</div>
 					<a href="https://www.optisolbusiness.com/">Company Website</a>
 					<img src={image2} alt="OptiSol Work" className="randImage" />
@@ -45,7 +51,7 @@ function article_1() {
 
 function article_2() {
 	return {
-		date: "Nov 2023 to Dec 2023",
+		date: "Dec 2023 – Feb 2024",
 		title: "Full-Stack Developer (INTERNSHIP)",
 		description: "As a Full Stack Intern at Recharga Chargine, I spearheaded the front end development efforts, utilizing React.js to craft a dynamic and intuitive website. Contributed directly to enhancing the company's digital presence in the sustainable energy sector. Exciting hands-on experience in a startup environment, driving innovation in electric battery technology.",
 		keywords: [
